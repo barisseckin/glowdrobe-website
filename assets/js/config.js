@@ -4,4 +4,5 @@ window.GD_CONFIG = {"launch": "live", "appStoreUrl": "https://apps.apple.com/app
   var q = new URLSearchParams(location.search).get('launch');
   if (q === 'live' || q === 'prelaunch') window.GD_CONFIG.launch = q; // preview only
   document.documentElement.setAttribute('data-launch', window.GD_CONFIG.launch);
+  document.documentElement.classList.add('js');
 })();

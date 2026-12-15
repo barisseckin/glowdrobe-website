@@ -87,12 +87,28 @@ html[data-launch="live"] [data-when="prelaunch"] { display: none !important; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .foot .legal { flex-basis: 100%; opacity: .78; }
 
-/* Phone-only sticky CTA */
+/* Phone-only sticky CTA. Without JS it stays put with both badges; with JS it slides in after the hero. */
 .dock { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); display: none; }
 @media (max-width: 760px) {
-  .dock { display: block; transform: translateY(140%); transition: transform .4s var(--ease); }
-  .dock.is-on { transform: none; }
-  .dock a { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 14px 30px -10px rgba(20, 16, 31, .6); }
+  .dock { display: block; }
+  html:not(.js) body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .js .dock { transform: translateY(calc(100% + 12px + env(safe-area-inset-bottom))); transition: transform .4s var(--ease); }
+  .js .dock.is-on { transform: none; }
+  .dock-wait { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 14px 30px -10px rgba(20, 16, 31, .6); }
+  .dock-stores { display: flex; gap: 8px; max-width: 420px; margin-inline: auto; }
+  .dock-stores .store { flex: 1 1 0; min-width: 0; min-height: 56px; justify-content: center; gap: 8px; padding-block: 6px; padding-inline: 8px; border-radius: 14px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .22), 0 14px 30px -10px rgba(20, 16, 31, .6); }
+  .dock-stores .store:hover { transform: none; }
+  .dock-stores .store:active { transform: scale(.97); }
+  .dock-stores .store svg { width: 24px; height: 24px; }
+  .dock-stores .store span { min-width: 0; }
+  .dock-stores small, .dock-stores strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dock-stores small { font-size: clamp(10px, 3.2vw, 11px); }
+  .dock-stores strong { font-size: clamp(16px, 4.6vw, 20px); }
+  /* One store (JS found iOS or Android): a single, wider badge. */
+  .dock-stores.is-one .store { min-height: 60px; gap: 12px; }
+  .dock-stores.is-one .store svg { width: 30px; height: 30px; }
+  .dock-stores.is-one small { font-size: 12.5px; }
+  .dock-stores.is-one strong { font-size: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -360,7 +376,7 @@ html:lang(ja) .cta-note { word-break: keep-all; }
 .prices th, .prices td, .paper .faq details { border-bottom-color: var(--lilac-2); }
 .paper a { color: var(--violet-deep); }
 .foot, .paper + .foot { color: #fff; }
-.dock a { background: var(--violet); }
+.dock-wait { background: var(--violet); }
 .store { background: var(--ink); color: #fff; }
 .paper .store { color: #fff; }
 ::selection { background: var(--lime); color: var(--ink); }

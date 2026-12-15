@@ -8,19 +8,21 @@
   document.querySelectorAll('[data-store-link]').forEach(function (a) { a.href = cfg.appStoreUrl; });
   document.querySelectorAll('[data-play-link]').forEach(function (a) { a.href = cfg.playStoreUrl; });
 
-  /* Android visitors: the mobile dock points to Google Play. The QR code opens /?get=1, which sends phones to their store. */
+  /* The QR code opens /?get=1, which sends phones to their store. */
   var ua = navigator.userAgent;
   var android = /Android/i.test(ua);
   var apple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   if (cfg.launch === 'live' && new URLSearchParams(location.search).get('get') === '1' && (android || apple)) {
     location.replace(android ? cfg.playStoreUrl : cfg.appStoreUrl);
   }
-  if (android) {
-    document.querySelectorAll('.dock [data-store-link]').forEach(function (a) {
-      a.removeAttribute('data-store-link');
-      a.href = cfg.playStoreUrl;
-      a.textContent = T.dock_play;
+  /* Mobile dock: the markup has both badges; phones keep only their own store. */
+  if (android || apple) {
+    var keep = android ? 'android' : 'ios';
+    document.querySelectorAll('.dock-stores [data-os]').forEach(function (a) {
+      if (a.getAttribute('data-os') !== keep) a.remove();
     });
+    var row = document.querySelector('.dock-stores');
+    if (row) row.classList.add('is-one');
   }
 
   /* Notify form */
