@@ -2,6 +2,8 @@
   var cfg = window.GD_CONFIG;
   var T = JSON.parse(document.getElementById('gd-i18n').textContent);
   var motion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  /* Reduced motion: the loop stays on its poster frame until the visitor plays it. */
+  if (!motion) document.querySelectorAll('.reel video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
 
   document.querySelectorAll('[data-store-link]').forEach(function (a) { a.href = cfg.appStoreUrl; });
   document.querySelectorAll('[data-play-link]').forEach(function (a) { a.href = cfg.playStoreUrl; });

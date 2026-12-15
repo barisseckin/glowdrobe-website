@@ -149,6 +149,14 @@ body { background: var(--violet); color: #fff; --focus-ring: rgba(255, 255, 255,
 .qty { flex: none; font: 700 15px var(--body); letter-spacing: 0; }
 .art { display: flex; justify-content: center; gap: 14px; margin: 22px 0 -96px; --w: clamp(200px, 19vw, 262px); }
 .art-2 { --w: clamp(150px, 15vw, 218px); }
+/* Closet-to-you loop: a 4:5 film on the paper, not a cropped phone. */
+.reel { width: min(100%, 400px); margin: 22px auto 0; border-radius: 22px; overflow: hidden; background: #FBF9FF; box-shadow: 0 1px 0 rgba(20, 16, 31, .06); }
+.reel video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
+/* Try-on before and after: the person's own photo, then the same photo with the outfit on. */
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: min(100%, 480px); margin: 22px auto 0; }
+.ba figure { margin: 0; }
+.ba img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 18px; }
+.ba figcaption { margin-top: 8px; font: 700 14px/1.2 var(--body); text-align: center; }
 .extras { display: grid; gap: 7px; }
 .extras li { display: flex; align-items: baseline; gap: 8px; }
 .extras li span:first-child { font-weight: 600; }
