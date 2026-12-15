@@ -4,6 +4,22 @@
   var motion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
 
   document.querySelectorAll('[data-store-link]').forEach(function (a) { a.href = cfg.appStoreUrl; });
+  document.querySelectorAll('[data-play-link]').forEach(function (a) { a.href = cfg.playStoreUrl; });
+
+  /* Android visitors: the mobile dock points to Google Play. The QR code opens /?get=1, which sends phones to their store. */
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua);
+  var apple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (cfg.launch === 'live' && new URLSearchParams(location.search).get('get') === '1' && (android || apple)) {
+    location.replace(android ? cfg.playStoreUrl : cfg.appStoreUrl);
+  }
+  if (android) {
+    document.querySelectorAll('.dock [data-store-link]').forEach(function (a) {
+      a.removeAttribute('data-store-link');
+      a.href = cfg.playStoreUrl;
+      a.textContent = T.dock_play;
+    });
+  }
 
   /* Notify form */
   function say(form, text, state) {

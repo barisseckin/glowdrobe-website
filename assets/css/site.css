@@ -60,6 +60,8 @@ html[data-launch="live"] [data-when="prelaunch"] { display: none !important; }
 .notify-msg:empty { display: none; }
 .notify.is-done .notify-row { display: none; }
 .cta-note { font-size: 15px; line-height: 1.4; }
+.stores { display: flex; flex-wrap: wrap; gap: 10px; }
+.stores .store { min-width: 212px; }
 
 .store { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding-block: 8px; padding-inline: 18px 24px; background: var(--ink); color: #fff; border-radius: 14px; text-decoration: none; transition: transform .2s var(--ease); }
 .store:hover { transform: translateY(-2px); }
@@ -163,6 +165,7 @@ body { background: var(--violet); color: #fff; --focus-ring: rgba(255, 255, 255,
 .last { display: grid; justify-items: center; gap: 12px; text-align: center; border-bottom: 0; }
 .last h2 { font-size: clamp(38px, 4.4vw, 56px); margin: 0; }
 .last .cta { align-items: center; }
+.last .stores { justify-content: center; }
 .barcode { width: 100%; max-width: 340px; margin-top: 12px; }
 .foot { margin: 0 calc(clamp(20px, 3.2vw, 44px) * -1); padding-inline: clamp(20px, 3.2vw, 44px); background: var(--ink); color: #fff; }
 
