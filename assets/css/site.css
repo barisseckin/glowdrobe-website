@@ -84,7 +84,7 @@ html[data-launch="live"] [data-when="prelaunch"] { display: none !important; }
 
 .foot { padding: 28px var(--gutter) 32px; font-size: 14.5px; }
 .foot-in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
-.foot nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.foot nav, .foot .social { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .foot .legal { flex-basis: 100%; opacity: .78; }
 
 /* Phone-only sticky CTA. Without JS it stays put with both badges; with JS it slides in after the hero. */
