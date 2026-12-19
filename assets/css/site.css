@@ -412,3 +412,12 @@ html:lang(ja) .cta-note { word-break: keep-all; }
 .consent div { display: flex; gap: 8px; }
 .consent button { flex: 1; min-height: 44px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
 .consent button[data-c="yes"] { background: var(--ink); color: #fff; }
+
+/* Links to the guide pages, above the closing CTA */
+.li h2 a { color: inherit; text-decoration: none; }
+.li h2 a:hover { text-decoration: underline; }
+.guide-links { display: grid; }
+.guide-links a { display: block; padding-block: 9px; font-weight: 600; }
+
+/* Japanese section headings wrap between phrases instead of running off the paper */
+html:lang(ja) .li h2 { word-break: normal; word-break: auto-phrase; }

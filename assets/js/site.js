@@ -86,7 +86,8 @@
   var langs = document.querySelector('.langs');
   document.addEventListener('click', function (e) { if (langs.open && !langs.contains(e.target)) langs.open = false; });
 
-  /* Closet check demo */
+  /* Closet check demo: home page only */
+  if (!document.querySelector('.scan')) return;
   var P = {
     plaid: { img: 'quilted_jacket', name: 'p_plaid', head: 'similar_two', sim: [['leather_jacket', 'i_leather'], ['cream_coat', 'i_shirt']], go: [['cream_top', 'i_tee'], ['dark_jeans', 'i_navy'], ['boots', 'i_boots']] },
     jeans: { img: 'grey_jeans', name: 'p_jeans', head: 'similar_two', sim: [['dark_jeans', 'i_navy'], ['light_jeans', 'i_light']], go: [['black_top', 'i_henley'], ['boots', 'i_boots'], ['leather_jacket', 'i_leather']] },

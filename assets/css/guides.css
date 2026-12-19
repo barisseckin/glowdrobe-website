@@ -1,0 +1,62 @@
+/* Guide pages: one long receipt, set for reading. Loaded after site.css. */
+.g-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 860px; margin-inline: auto; padding: 18px 20px 0; }
+.g-col { max-width: 860px; margin-inline: auto; padding-inline: clamp(12px, 3vw, 20px); }
+.guide .paper { padding: 30px clamp(18px, 6vw, 72px) 12px; }
+.g-head { padding-bottom: 26px; border-bottom: 2px dashed var(--violet-bright); }
+.g-trail { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 15px; font-weight: 600; }
+.g-trail a { display: inline-block; padding-block: 6px; }
+.guide h1 { font-size: clamp(2.3rem, 6.4vw, 3.9rem); line-height: 1; letter-spacing: -.035em; }
+.g-lead { margin-top: 16px; font-size: clamp(18px, 2.2vw, 20px); line-height: 1.5; text-wrap: pretty; }
+.g-note { margin-top: 18px; padding: 12px 16px; background: var(--lilac-2); border-radius: 10px; font-size: 15px; line-height: 1.5; }
+.g-note time { font-weight: 700; }
+
+.prose { padding-bottom: 32px; }
+.prose h2 { margin: 42px 0 12px; font-size: clamp(26px, 3.6vw, 34px); line-height: 1.08; }
+.prose h3 { margin: 28px 0 6px; font-size: clamp(20px, 2.4vw, 23px); line-height: 1.15; letter-spacing: -.02em; }
+.prose p { margin-top: 12px; text-wrap: pretty; }
+.prose ul, .prose ol { display: grid; gap: 9px; margin: 14px 0 4px; padding-inline-start: 24px; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li::marker { color: var(--violet); font-weight: 700; }
+.prose .ba { margin-block: 24px 28px; }
+.shot { display: flex; justify-content: center; align-items: flex-start; height: 400px; margin: 26px 0 8px; overflow: hidden; border-bottom: 2px solid var(--violet-bright); --w: 250px; }
+.shot .phone { flex: none; }
+
+.cmp { width: 100%; margin: 18px 0 8px; border-collapse: collapse; font-size: 15.5px; line-height: 1.4; }
+.cmp th, .cmp td { padding: 11px 14px 11px 0; text-align: start; vertical-align: top; border-bottom: 1.5px solid var(--lilac-2); }
+:is([dir="rtl"]) .cmp :is(th, td) { padding: 11px 0 11px 14px; }
+.cmp thead :is(th, td) { font-size: 14px; border-bottom: 2px solid var(--violet-bright); }
+.cmp th { font-weight: 700; }
+/* Phones: each row becomes a small card, so nothing scrolls sideways. */
+@media (max-width: 640px) {
+  .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; }
+  .cmp tr { padding: 12px 0; border-bottom: 1.5px solid var(--violet-bright); }
+  .cmp tbody th, .cmp tbody td, :is([dir="rtl"]) .cmp tbody :is(th, td) { padding: 3px 0; border: 0; }
+  .cmp tbody th { font-size: 17px; }
+  .cmp td[data-label] { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; }
+  .cmp td[data-label]::before { content: attr(data-label); color: var(--ink-soft); }
+}
+
+.g-sec { padding: 30px 0; border-top: 2px dashed var(--violet-bright); }
+.g-sec h2 { margin-bottom: 10px; font-size: clamp(26px, 3.6vw, 34px); }
+.g-cta .cta { margin-top: 16px; }
+.g-cta .cta-note { display: none; }
+.guide-list { display: grid; gap: 4px; }
+.guide-list li { padding: 14px 0; border-bottom: 1.5px solid var(--lilac-2); }
+.guide-list li:last-child { border-bottom: 0; }
+.guide-list a { font: 700 clamp(19px, 2.3vw, 22px)/1.2 var(--display); letter-spacing: -.02em; }
+.guide-list p { margin-top: 4px; font-size: 15.5px; line-height: 1.5; color: var(--ink-soft); }
+.g-src h2 { font-size: 20px; }
+.g-src ul { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-bottom: 14px; font-size: 14.5px; }
+.g-src li a { display: inline-block; padding-block: 5px; }
+.guide .foot { padding-bottom: 28px; }
+
+html:lang(ar) .guide :is(h1, h2, h3), html:lang(ja) .guide :is(h1, h2, h3), html:lang(ko) .guide :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.28; }
+html:lang(ja) .guide h1 { font-size: clamp(1.7rem, 5vw, 2.9rem); }
+html:lang(ko) .guide { word-break: keep-all; }
+html:lang(ar) .guide-list a { font-family: "DisplayAr", var(--display); letter-spacing: 0; }
+html:lang(ru) .guide-list a { font-family: "DisplayRu", var(--display); }
+html:lang(ja) .guide-list a { font-family: "DisplayJa", var(--display); letter-spacing: 0; }
+html:lang(ko) .guide-list a { font-family: "DisplayKo", var(--display); letter-spacing: 0; }
+html:lang(ja) .guide :is(h1, h2, h3) { word-break: normal; word-break: auto-phrase; }
