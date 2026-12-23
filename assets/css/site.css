@@ -162,8 +162,8 @@ body { background: var(--violet); color: #fff; --focus-ring: rgba(255, 255, 255,
 .tabs button { min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 700; font-size: 15px; transition: background .2s, color .2s; }
 .tabs button:hover { background: var(--lilac-2); }
 .tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
-.scan-item { position: relative; display: grid; place-items: center; height: clamp(170px, 23vh, 240px); margin-top: 14px; overflow: hidden; background: #FFF1E6; border-radius: 10px; }
-.scan-item img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; }
+.scan-item { position: relative; display: grid; place-items: center; height: clamp(260px, 36vh, 340px); margin-top: 14px; overflow: hidden; background: #FFF1E6; border-radius: 10px; }
+.scan-item img { position: absolute; inset: 3%; width: 94%; height: 94%; object-fit: contain; }
 .beam { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--pink); box-shadow: 0 6px 18px 4px rgba(255, 61, 154, .55); opacity: 0; }
 .is-scanning .beam { opacity: 1; animation: beam .95s var(--ease) both; }
 @keyframes beam { from { transform: translateY(0); } to { transform: translateY(300px); } }
@@ -285,9 +285,9 @@ html:lang(ko) h1, html:lang(ko) h2 { word-break: keep-all; }
 .verdict { margin-block: 8px 12px; }
 .print { display: grid; gap: 4px; margin-bottom: 14px; }
 .print[hidden] { display: none; }
-.print li { display: flex; align-items: center; gap: 8px; min-height: 46px; font-weight: 600; }
+.print li { display: flex; align-items: center; gap: 8px; min-height: 62px; font-weight: 600; }
 .print i { flex: 1; min-width: 16px; border-bottom: 2px dotted var(--ink); }
-.print img { flex: none; width: 46px; height: 46px; object-fit: contain; }
+.print img { flex: none; width: 58px; height: 62px; object-fit: contain; }
 .line { margin-bottom: 2px; }
 .is-scanning .result > * { opacity: .2; }
 
@@ -315,7 +315,7 @@ body { --focus-ring: rgba(20, 16, 31, .8); caret-color: var(--pink); }
   .shop { font-size: 30px; margin-bottom: 2px; }
   .paper { padding-top: 16px; }
   .scan { padding-top: 14px; }
-  .scan-item { height: 190px; }
+  .scan-item { height: 280px; }
 }
 
 html:lang(ja) .side h1 { font-size: clamp(2rem, 3.8vw, 3.5rem); word-break: keep-all; }
@@ -362,7 +362,7 @@ html:lang(ja) .cta-note { word-break: keep-all; }
   .scan h2 { font-size: 23px; margin-bottom: 8px; }
   .tabs { gap: 5px; }
   .tabs button { min-height: 44px; padding: 0 9px; font-size: 14px; }
-  .scan-item { height: 176px; margin-top: 6px; }
+  .scan-item { height: 260px; margin-top: 6px; }
 }
 
 .hp { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); opacity: 0; }

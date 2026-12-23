@@ -89,11 +89,11 @@
   /* Closet check demo: home page only */
   if (!document.querySelector('.scan')) return;
   var P = {
-    plaid: { img: 'quilted_jacket', name: 'p_plaid', head: 'similar_two', sim: [['leather_jacket', 'i_leather'], ['cream_coat', 'i_shirt']], go: [['cream_top', 'i_tee'], ['dark_jeans', 'i_navy'], ['boots', 'i_boots']] },
-    jeans: { img: 'grey_jeans', name: 'p_jeans', head: 'similar_two', sim: [['dark_jeans', 'i_navy'], ['light_jeans', 'i_light']], go: [['black_top', 'i_henley'], ['boots', 'i_boots'], ['leather_jacket', 'i_leather']] },
-    hoodie: { img: 'bag', name: 'p_hoodie', head: 'similar_none', sim: [], go: [['cream_top', 'i_tee'], ['dark_jeans', 'i_navy'], ['loafers', 'i_sneakers']] }
+    dress: { img: 'red_dress', name: 'p_dress', head: 'similar_two', sim: [['red_gown', 'i_gown'], ['burgundy_dress', 'i_slip']], go: [['heels', 'i_heels'], ['evening_bag', 'i_evening'], ['grey_coat', 'i_coat']] },
+    blazer: { img: 'camel_blazer', name: 'p_blazer', head: 'similar_two', sim: [['cream_jacket', 'i_cream'], ['suede_jacket', 'i_suede']], go: [['red_top', 'i_top'], ['blue_jeans', 'i_jeans'], ['heels', 'i_heels']] },
+    sequin: { img: 'sequin_dress', name: 'p_sequin', head: 'similar_none', sim: [], go: [['grey_coat', 'i_coat'], ['heels', 'i_heels'], ['evening_bag', 'i_evening']] }
   };
-  var SIZE = { quilted_jacket: [979, 1000], grey_jeans: [395, 779], leather_jacket: [443, 522], cream_coat: [482, 585], cream_top: [274, 434], dark_jeans: [505, 771], boots: [589, 610], light_jeans: [409, 774], black_top: [651, 1000], loafers: [425, 157], bag: [798, 1000] };
+  var SIZE = { red_dress: [453, 1100], camel_blazer: [735, 1100], sequin_dress: [472, 1100], red_gown: [112, 360], burgundy_dress: [150, 360], heels: [360, 233], evening_bag: [271, 360], cream_jacket: [297, 360], suede_jacket: [255, 360], red_top: [271, 360], blue_jeans: [127, 360], grey_coat: [183, 360] };
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-p]'));
   var box = document.querySelector('.scan');
   var cart = document.getElementById('cart-img');
@@ -101,6 +101,7 @@
   var sim = document.getElementById('r-similar');
   var go = document.getElementById('r-goes');
   var timer;
+  var picked = false; /* the visitor chose a tab: the opening scan must not switch it back */
 
   function fill(row, list) {
     row.textContent = '';
@@ -143,12 +144,13 @@
   }
   tabs.forEach(function (t, i) {
     t.tabIndex = i ? -1 : 0;
-    t.addEventListener('click', function () { run(t); });
+    t.addEventListener('click', function () { picked = true; run(t); });
     t.addEventListener('keydown', function (e) {
       var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
       if (d) {
         if (document.documentElement.dir === 'rtl') d = -d;
         e.preventDefault();
+        picked = true;
         run(tabs[(i + d + tabs.length) % tabs.length], true);
       }
     });
@@ -157,7 +159,7 @@
   /* The scan plays once, when the receipt's cart is actually on screen. */
   if (motion && 'IntersectionObserver' in window) {
     var once = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { once.disconnect(); setTimeout(function () { run(tabs[0]); }, 250); }
+      if (es[0].isIntersecting) { once.disconnect(); setTimeout(function () { if (!picked) run(tabs[0]); }, 250); }
     }, { threshold: 0.6 });
     once.observe(document.getElementById('r-head'));
   }
