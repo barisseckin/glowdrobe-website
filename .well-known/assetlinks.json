@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.stylemateai.mobile",
+      "sha256_cert_fingerprints": [
+        "F6:54:18:67:FE:75:45:B8:27:E4:21:61:F2:5C:9E:E6:FD:02:18:63:D3:0F:48:31:7C:38:64:D3:C7:DA:23:96"
+      ]
+    }
+  }
+]

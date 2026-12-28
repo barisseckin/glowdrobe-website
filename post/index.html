@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A look on Glowdrobe</title>
+<meta name="description" content="Open this look in Glowdrobe: your closet on your phone, an AI stylist and virtual try-on.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://glowdrobe.ai/post/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Glowdrobe">
+<meta property="og:title" content="A look on Glowdrobe">
+<meta property="og:description" content="Open this look in the app: your closet on your phone, an AI stylist and virtual try-on.">
+<meta property="og:image" content="https://glowdrobe.ai/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6757796829">
+<meta name="theme-color" content="#14101F">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+<link rel="preload" href="/assets/fonts/BricolageGrotesque_800ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url("/assets/fonts/BricolageGrotesque_800ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Jakarta";src:url("/assets/fonts/PlusJakartaSans_400Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jakarta";src:url("/assets/fonts/PlusJakartaSans_700Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--violet:#7B3FF2;--violet-bright:#9D6BFF;--pink:#FF3D9A;--lime:#C6F432;--ink:#14101F;--lilac:#FBF9FF}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--lilac);font-family:"Jakarta","Avenir Next",system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
+main{width:100%;max-width:420px;text-align:center}
+.mark{width:76px;height:76px;border-radius:20px;display:block;margin:0 auto 28px;box-shadow:0 18px 50px rgba(123,63,242,.45)}
+h1{font-family:"Bricolage","Avenir Next",system-ui,sans-serif;font-weight:800;font-size:clamp(30px,8vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+p{font-size:17px;line-height:1.5;margin:0 auto 30px;max-width:34ch;color:rgba(251,249,255,.78);text-wrap:pretty}
+.actions{display:flex;flex-direction:column;gap:12px}
+a.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s ease}
+a.btn:active{transform:scale(.98)}
+a.primary{background:var(--violet);color:#fff}
+a.ghost{background:rgba(251,249,255,.1);color:var(--lilac)}
+a.btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.note{font-size:14px;margin:22px auto 0;color:rgba(251,249,255,.55)}
+.home{display:inline-block;margin-top:26px;color:var(--violet-bright);font-size:15px;font-weight:700;text-decoration:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:"SF Arabic","Geeza Pro","Noto Sans Arabic",system-ui,sans-serif}
+</style>
+</head>
+<body>
+<main>
+  <img class="mark" src="/assets/icons/icon-192.png" width="76" height="76" alt="Glowdrobe">
+  <h1 id="t-title">See this look in Glowdrobe</h1>
+  <p id="t-body">Someone shared a look with you. Open it in the app to see every piece, save it, or try it on yourself.</p>
+  <div class="actions">
+    <a class="btn primary" id="open" href="glowdrobe://" hidden><span id="t-open">Open in the app</span></a>
+    <a class="btn ghost" id="ios" href="https://apps.apple.com/app/id6757796829"><span id="t-ios">Get it on the App Store</span></a>
+    <a class="btn ghost" id="android" href="https://play.google.com/store/apps/details?id=com.stylemateai.mobile"><span id="t-android">Get it on Google Play</span></a>
+  </div>
+  <p class="note" id="t-note" hidden>Already have the app? Tap “Open in the app”.</p>
+  <a class="home" href="/" id="t-home">What is Glowdrobe?</a>
+</main>
+<script>
+(function () {
+  var T = {
+    en: { title: 'See this look in Glowdrobe', body: 'Someone shared a look with you. Open it in the app to see every piece, save it, or try it on yourself.', open: 'Open in the app', ios: 'Get it on the App Store', android: 'Get it on Google Play', note: 'Already have the app? Tap “Open in the app”.', home: 'What is Glowdrobe?' },
+    tr: { title: 'Bu kombini Glowdrobe’da gör', body: 'Biri seninle bir kombin paylaştı. Uygulamada aç; parçalarını gör, kaydet ya da kendi üzerinde dene.', open: 'Uygulamada aç', ios: 'App Store’dan indir', android: 'Google Play’den indir', note: 'Uygulama zaten yüklü mü? “Uygulamada aç”a dokun.', home: 'Glowdrobe nedir?' },
+    de: { title: 'Sieh dir diesen Look in Glowdrobe an', body: 'Jemand hat einen Look mit dir geteilt. Öffne ihn in der App, um jedes Teil zu sehen, ihn zu speichern oder selbst anzuprobieren.', open: 'In der App öffnen', ios: 'Im App Store laden', android: 'Bei Google Play laden', note: 'Du hast die App schon? Tippe auf „In der App öffnen“.', home: 'Was ist Glowdrobe?' },
+    es: { title: 'Mira este look en Glowdrobe', body: 'Alguien ha compartido un look contigo. Ábrelo en la app para ver cada prenda, guardarlo o probártelo.', open: 'Abrir en la app', ios: 'Consíguela en el App Store', android: 'Consíguela en Google Play', note: '¿Ya tienes la app? Toca «Abrir en la app».', home: '¿Qué es Glowdrobe?' },
+    fr: { title: 'Découvre ce look dans Glowdrobe', body: 'Quelqu’un a partagé un look avec toi. Ouvre-le dans l’app pour voir chaque pièce, l’enregistrer ou l’essayer sur toi.', open: 'Ouvrir dans l’app', ios: 'Télécharger dans l’App Store', android: 'Disponible sur Google Play', note: 'Tu as déjà l’app ? Touche « Ouvrir dans l’app ».', home: 'C’est quoi, Glowdrobe ?' }
+  };
+  var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  var t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : 'en';
+  Object.keys(t).forEach(function (k) { var el = document.getElementById('t-' + k); if (el) el.textContent = t[k]; });
+  document.title = t.title;
+
+  var id = new URLSearchParams(location.search).get('id');
+  if (!/^\d{1,15}$/.test(id || '')) { var m = /\/post\/(\d{1,15})\/?$/.exec(location.pathname); id = m ? m[1] : null; }
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var apple = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var open = document.getElementById('open');
+  if (id && (android || apple)) {
+    open.href = 'glowdrobe://post/' + id;
+    open.hidden = false;
+    document.getElementById('t-note').hidden = false;
+  }
+  if (android) document.getElementById('ios').hidden = true;
+  if (apple) document.getElementById('android').hidden = true;
+})();
+</script>
+</body>
+</html>

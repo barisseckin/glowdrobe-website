@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["34WWSWF9AH.com.stylemateai.mobile"],
+        "components": [
+          { "/": "/post", "comment": "A shared post: https://glowdrobe.ai/post/?id=123" },
+          { "/": "/post/*", "comment": "A shared post: https://glowdrobe.ai/post/?id=123" }
+        ]
+      }
+    ]
+  }
+}
